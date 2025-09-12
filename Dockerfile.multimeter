@@ -1,0 +1,21 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+COPY multimeter-device-energy/package*.json ./
+RUN npm install
+COPY multimeter-device-energy ./
+
+ARG VITE_API_URL=/api
+ARG VITE_IFRAME_URL
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_IFRAME_URL=$VITE_IFRAME_URL
+
+RUN npm run build
+
+# Instala o "serve" globalmente para servir a pasta /dist
+RUN npm install -g serve
+
+EXPOSE 80
+
+# Comando para servir os arquivos estáticos
+CMD ["serve", "-s", "dist", "-l", "80"]

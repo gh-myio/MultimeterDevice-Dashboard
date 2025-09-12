@@ -1,3 +1,4 @@
+// App.js
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Device from "./components/Device";
 import Menu from "./components/Menu";
@@ -7,7 +8,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Menu />} />
-        <Route path="/:deviceName" element={<Device />} />
+        {/* A rota captura tudo após a primeira "/" */}
+        <Route path="/*" element={<Device />} />
       </Routes>
     </BrowserRouter>
   );
